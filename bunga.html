@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f3">
+    <title>Buket Lily Pink</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Georgia, "Times New Roman", serif;
+        background: #fff8f3;
+        color: #693b4c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% 34%, #fff 0, #fff8f3 60%, #f9eee8 100%);
+      }
+
+      main {
+        width: min(100% - 32px, 840px);
+        margin: 0 auto;
+        padding: 48px 0 42px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #b76b83;
+        font: 600 0.73rem/1.4 system-ui, sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #7d4057;
+        font-size: clamp(2rem, 7vw, 3.2rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        margin: 12px 0 24px;
+        color: #9c7280;
+        font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+      }
+
+      .bouquet-card {
+        width: min(100%, 560px);
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid rgb(222 190 177 / 55%);
+        border-radius: 260px 260px 24px 24px;
+        background: rgb(255 255 255 / 54%);
+        box-shadow: 0 22px 65px rgb(124 69 83 / 10%);
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .actions {
+        margin-top: 23px;
+      }
+
+      button {
+        min-height: 48px;
+        padding: 0 23px;
+        border: 0;
+        border-radius: 999px;
+        background: #d94f7d;
+        box-shadow: 0 8px 20px rgb(217 79 125 / 20%);
+        color: #fff;
+        cursor: pointer;
+        font: 600 0.92rem system-ui, sans-serif;
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        background: #c83d6d;
+        box-shadow: 0 11px 24px rgb(217 79 125 / 26%);
+      }
+
+      button:focus-visible {
+        outline: 3px solid #ef9db7;
+        outline-offset: 4px;
+      }
+
+      .note {
+        max-width: 440px;
+        margin: 17px auto 0;
+        color: #8d5368;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        animation: appear 450ms ease both;
+      }
+
+      .note[hidden] {
+        display: none;
+      }
+
+      footer {
+        margin-top: 28px;
+        color: #b08a91;
+        font: 0.78rem system-ui, sans-serif;
+      }
+
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (max-width: 480px) {
+        main {
+          width: min(100% - 22px, 840px);
+          padding-top: 32px;
+        }
+
+        .intro {
+          margin-bottom: 19px;
+        }
+
+        .bouquet-card {
+          border-radius: 190px 190px 18px 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">seikat kecil, rasa yang besar</p>
+      <h1>Buket Lily Pink</h1>
+      <p class="intro">Dibuat dengan sepenuh hati, khusus untukmu.</p>
+
+      <section class="bouquet-card" aria-label="Ilustrasi buket bunga lily pink">
+        <canvas id="bouquet" width="700" height="800">
+          Ilustrasi buket lily pink dengan pita dan ucapan khusus.
+        </canvas>
+      </section>
+
+      <div class="actions">
+        <button id="open-note" type="button" aria-expanded="false" aria-controls="note">
+          Buka pesan kecil
+        </button>
+        <p id="note" class="note" hidden>
+          Semoga harimu seindah bunga-bunga ini. Terima kasih sudah menjadi
+          seseorang yang begitu istimewa. 🌷
+        </p>
+      </div>
+      <footer>Dibuat dengan cinta, hanya untukmu ♡</footer>
+    </main>
+
+    <script>
+      const canvas = document.querySelector("#bouquet");
+      const ctx = canvas.getContext("2d");
+      const width = 700;
+      const height = 800;
+
+      function seededRandom(seed) {
+        let value = seed >>> 0;
+        return () => {
+          value = (value * 1664525 + 1013904223) >>> 0;
+          return value / 4294967296;
+        };
+      }
+
+      function drawBouquet() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.setTransform(ratio, 0, 0, -ratio, width * ratio / 2, height * ratio / 2);
+        ctx.clearRect(-width / 2, -height / 2, width, height);
+        ctx.fillStyle = "#fff8f3";
+        ctx.fillRect(-width / 2, -height / 2, width, height);
+        const random = seededRandom(7);
+        const rand = (min, max) => min + random() * (max - min);
+        const randInt = (min, max) => Math.floor(rand(min, max + 1));
+
+        function rotate(x, y, cx, cy, degrees) {
+          const angle = degrees * Math.PI / 180;
+          return {
+            x: cx + x * Math.cos(angle) - y * Math.sin(angle),
+            y: cy + x * Math.sin(angle) + y * Math.cos(angle)
+          };
+        }
+
+        function polygon(points, fill, stroke = fill, lineWidth = 1) {
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, points[0].y);
+          for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.lineJoin = "round";
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        function line(points, color, lineWidth) {
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, points[0].y);
+          for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lineWidth;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+
+        function petal(cx, cy, angle, length, breadth, fill, edge) {
+          const top = [];
+          const bottom = [];
+          for (let i = 0; i <= 30; i++) {
+            const t = i / 30;
+            const x = length * t;
+            const curve = 12 * t ** 3;
+            const w = breadth * Math.sin(Math.PI * t ** 0.85);
+            top.push(rotate(x, w + curve, cx, cy, angle));
+            bottom.push(rotate(x, -w + curve, cx, cy, angle));
+          }
+          polygon([...top, ...bottom.reverse()], fill, edge, 2);
+        }
+
+        function leaf(x, y, angle, length, breadth) {
+          petal(x, y, angle, length, breadth, "#5f8f4e", "#3f6b35");
+          line([[x, y], rotate(length * 0.85, 7, x, y, angle)], "#a9c98f", 2);
+        }
+
+        function lily(cx, cy, size, direction) {
+          for (const [offset, breadth] of [[60, 0.21], [0, 0.29]]) {
+            for (let i = 0; i < 3; i++) {
+              const angle = direction + offset + i * 120 + randInt(-5, 5);
+              petal(cx, cy, angle, size, size * breadth, "#ffd6e5", "#e27aa3");
+              petal(cx, cy, angle, size * 0.86, size * breadth * 0.72, "#f897bb");
+              petal(cx, cy, angle, size * 0.64, size * breadth * 0.38, "#ea5c93");
+              const vein = [];
+              for (let j = 0; j < 10; j++) {
+                const t = j / 10;
+                vein.push(rotate(size * t, 12 * t ** 3, cx, cy, angle));
+              }
+              line(vein, "#b82e68", 2);
+              for (let j = 0; j < 12; j++) {
+                const px = rand(0.2, 0.6) * size;
+                const py = rand(-0.45, 0.45) * size * breadth;
+                const spot = rotate(px, py, cx, cy, angle);
+                ctx.beginPath();
+                ctx.arc(spot.x, spot.y, randInt(2, 4), 0, Math.PI * 2);
+                ctx.fillStyle = "#97184d";
+                ctx.fill();
+              }
+            }
+          }
+
+          for (let i = 0; i < 6; i++) {
+            petal(cx, cy, direction + i * 60, size * 0.22, size * 0.04, "#d5e59a");
+          }
+
+          for (let i = 0; i < 7; i++) {
+            const angle = direction + i * 51 + randInt(-10, 10);
+            const length = size * (i === 6 ? 0.72 : rand(0.5, 0.62));
+            const tip = rotate(length, 10, cx, cy, angle);
+            line([[cx, cy], rotate(length * 0.5, 0, cx, cy, angle), tip], "#e3efb0", 3);
+            if (i === 6) {
+              ctx.beginPath();
+              ctx.arc(tip.x, tip.y, 5, 0, Math.PI * 2);
+              ctx.fillStyle = "#7ea04a";
+              ctx.fill();
+            } else {
+              line([
+                rotate(-6, -3, tip.x, tip.y, angle + 90),
+                rotate(6, 3, tip.x, tip.y, angle + 90)
+              ], "#9a4a12", 6);
+            }
+          }
+        }
+
+        function bud(x, y, angle, length) {
+          line([{ x: 0, y: -120 }, { x: x * 0.7, y: y * 0.5 }, { x, y }], "#4c7a3d", 5);
+          petal(x, y, angle, length, length * 0.18, "#f7a1c1", "#d85c8c");
+          petal(x, y, angle - 6, length * 0.9, length * 0.07, "#fbc4d8", "#d85c8c");
+          petal(x, y, angle + 14, length * 0.4, length * 0.07, "#7fa85a", "#5f8f4e");
+        }
+
+        for (const [x, y, angle, length] of [
+          [-40, -20, 165, 190], [40, -20, 15, 190], [-30, 0, 128, 220],
+          [30, 0, 52, 220], [0, 0, 92, 250]
+        ]) leaf(x, y, angle, length, 28);
+
+        const flowers = [
+          [0, 255, 88, 90], [-105, 225, 84, 112], [108, 228, 84, 68],
+          [-190, 140, 80, 135], [192, 142, 80, 45], [-58, 155, 90, 95],
+          [66, 158, 90, 82], [-132, 62, 86, 120], [136, 64, 86, 60],
+          [-48, 40, 92, 75], [52, 36, 92, 105]
+        ];
+
+        for (const [x, y, angle, length] of [
+          [-175, 250, 120, 80], [178, 252, 60, 80], [-55, 320, 100, 75],
+          [62, 318, 80, 75], [-240, 80, 160, 70], [240, 82, 20, 70]
+        ]) bud(x, y, angle, length);
+
+        for (const [x, y] of flowers) {
+          line([{ x, y }, { x: x * 0.3, y: -60 }, { x: -x * 0.15, y: -200 }], "#4c7a3d", 8);
+        }
+        for (const flower of flowers) lily(...flower);
+
+        polygon([{ x: -185, y: 40 }, { x: -30, y: -270 }, { x: 30, y: -270 }, { x: 15, y: -80 }],
+          "#f3d9c4", "#d9b89c", 2);
+        polygon([{ x: 185, y: 40 }, { x: 30, y: -270 }, { x: -30, y: -270 }, { x: -15, y: -80 }],
+          "#f9e6d6", "#d9b89c", 2);
+        polygon([{ x: -95, y: -55 }, { x: 0, y: -105 }, { x: 95, y: -55 },
+          { x: 32, y: -272 }, { x: -32, y: -272 }], "#fbeee2", "#d9b89c", 2);
+
+        const deepPink = "#d6336c";
+        polygon([{ x: -58, y: -160 }, { x: 58, y: -160 }, { x: 54, y: -184 }, { x: -54, y: -184 }], deepPink);
+        petal(0, -172, 160, 75, 22, "#e64980", deepPink);
+        petal(0, -172, 20, 75, 22, "#e64980", deepPink);
+        polygon([{ x: -5, y: -175 }, { x: -55, y: -250 }, { x: -36, y: -245 },
+          { x: -28, y: -263 }, { x: 8, y: -180 }], "#e64980");
+        polygon([{ x: 5, y: -175 }, { x: 55, y: -250 }, { x: 36, y: -245 },
+          { x: 28, y: -263 }, { x: -8, y: -180 }], "#e64980");
+        ctx.beginPath();
+        ctx.arc(0, -172, 14, 0, Math.PI * 2);
+        ctx.fillStyle = deepPink;
+        ctx.fill();
+
+        ctx.setTransform(ratio, 0, 0, ratio, width * ratio / 2, height * ratio / 2);
+        ctx.fillStyle = deepPink;
+        ctx.textAlign = "center";
+        ctx.font = "italic 22px Georgia, serif";
+        ctx.fillText("khusus buat tuan putrii akuuuu", 0, 340);
+      }
+
+      drawBouquet();
+      window.addEventListener("resize", drawBouquet);
+
+      const noteButton = document.querySelector("#open-note");
+      const note = document.querySelector("#note");
+      noteButton.addEventListener("click", () => {
+        const isOpen = note.hidden;
+        note.hidden = !isOpen;
+        noteButton.setAttribute("aria-expanded", String(isOpen));
+        noteButton.textContent = isOpen ? "Tutup pesan" : "Buka pesan kecil";
+      });
+    </script>
+  </body>
+</html>
